@@ -1,0 +1,23 @@
+.hero {
+  display: grid;
+  gap: 1.5rem;
+  align-items: center;
+  padding: clamp(1.25rem, 5vw, 4rem);
+  margin-block-end: 2rem;
+  background: var(--satz-surface);
+  color: var(--satz-fg);
+  overflow-wrap: anywhere;
+}
+.hero-title { font-size: clamp(1.75rem, 5vw, 4rem); line-height: 1.1; font-weight: 750; margin: 0; }
+.hero img { display: block; width: 100%; height: auto; }
+.hero a { display: inline-block; margin-block-start: 1rem; font-weight: 600; }
+.hero-centered, .hero-fullscreen { text-align: center; justify-items: center; }
+.hero-centered > * { max-width: 44rem; }
+.hero-fullscreen { min-height: 100svh; align-content: center; }
+.hero-full-width { width: 100%; padding-inline: 0; }
+.hero-full-width > div { padding-inline: 1.5rem; }
+.hero-minimal { padding: 0; background: transparent; }
+.hero-minimal .hero-title { font-size: 1.5rem; }
+@media (min-width: 48rem) {
+  .hero-split:has(img) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

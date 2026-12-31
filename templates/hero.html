@@ -1,0 +1,14 @@
+{% if extra.page.hero %}
+{% set asset_url = satz_asset(id='theme:components/hero.css', once=true) %}
+{% if asset_url %}
+<link rel="stylesheet" href="{{ asset_url }}">
+{% endif %}
+<div class="hero hero-{{ extra.page.hero.variant | default(value="centered") }}">
+<div>
+<p class="hero-title">{{ extra.page.hero.title }}</p>
+{% if extra.page.hero.description %}<p>{{ extra.page.hero.description }}</p>{% endif %}
+{% if extra.page.hero.link %}<a data-testid="hero-link" href="{{ site.base_path }}{{ extra.page.hero.link.path }}">{{ extra.page.hero.link.title }}</a>{% endif %}
+</div>
+{% if extra.page.hero.image %}<img src="{{ satz_asset(id=extra.page.hero.image) }}" alt="{{ extra.page.hero.alt }}">{% endif %}
+</div>
+{% endif %}
