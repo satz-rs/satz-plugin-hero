@@ -3,7 +3,7 @@ use satz_wit::bindings::components::{ComponentBundle, Context, File, Guest, Prob
 use sha2::{Digest, Sha256};
 
 satz_wit::embed_manifest!();
-pub struct Component;
+struct Component;
 
 impl Guest for Component {
     fn supply_components(_: Context) -> Result<ComponentBundle, Problem> {
@@ -22,6 +22,8 @@ impl Guest for Component {
         })
     }
 }
+// Check the typed entry point on native builds too.
+const _: fn(Context) -> Result<ComponentBundle, Problem> = Component::supply_components;
 satz_wit::export_capabilities!(@typed Component);
 
 #[cfg(test)]
