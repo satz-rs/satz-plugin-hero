@@ -1,6 +1,6 @@
 [package]
 name = "satz-plugin-hero"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2024"
 description = "A page hero with optional image and call to action for Satz sites."
 repository = "https://github.com/satz-rs/satz-plugin-hero"
